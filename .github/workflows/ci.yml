@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate Skills
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Count Skills
+        id: count
+        run: |
+          SKILL_COUNT=$(find skills -mindepth 1 -maxdepth 1 -type d | wc -l)
+          echo "skill_count=$SKILL_COUNT" >> $GITHUB_OUTPUT
+          echo "Found $SKILL_COUNT skills"
+
+      - name: Validate Skill Structure
+        run: |
+          echo "Validating skill directories..."
+          for dir in skills/*/; do
+            skill_name=$(basename "$dir")
+            if [ ! -f "$dir/SKILL.md" ]; then
+              echo "WARNING: $skill_name is missing SKILL.md"
+            else
+              echo "✓ $skill_name"
+            fi
+          done
+
+      - name: Check Install Script
+        run: |
+          chmod +x install.sh
+          ./install.sh --help
+          echo "Install script is valid"
+
+      - name: Markdown Lint
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            README.md
+            docs/*.md
+          config: |
+            {
+              "MD013": false,
+              "MD033": false,
+              "MD041": false
+            }
+        continue-on-error: true
+
+      - name: Summary
+        run: |
+          echo "## Validation Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Total Skills**: ${{ steps.count.outputs.skill_count }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Install Script**: ✓ Valid" >> $GITHUB_STEP_SUMMARY
+
+  test-install:
+    name: Test Installation
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Install (Dry Run)
+        run: |
+          chmod +x install.sh
+          ./install.sh --all --dry-run
+
+      - name: Run Actual Install
+        run: |
+          ./install.sh --all
+
+      - name: Verify Installation
+        run: |
+          # Check base
+          ls ~/.agents/skills/ | head -5
+
+          # Check Claude
+          ls ~/.claude/skills/ | wc -l
+
+          # Check VS Code
+          ls ~/.github/skills/ | wc -l
