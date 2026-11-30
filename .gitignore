@@ -43,3 +43,12 @@ venv/
 coverage/
 .coverage
 htmlcov/
+
+# Local credentials and generated developer files
+.env.*
+!.env.example
+!.env.*.example
+secrets/
+credentials/
+*.pem
+*.key
