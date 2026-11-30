@@ -3,8 +3,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/skills-67+-8A2BE2?style=for-the-badge&logo=anthropic&logoColor=white" alt="Skills">
   <img src="https://img.shields.io/badge/Claude-Code-FF6B35?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License">
-  <img src="https://img.shields.io/badge/status-production-success?style=for-the-badge" alt="Status">
 </p>
 
 <p align="center">
@@ -19,6 +17,16 @@
 </p>
 
 ---
+
+## Attribution and reuse
+
+This is a curated collection, not a claim that all included instructions were
+authored by Élida Dutra. [The provenance inventory](PROVENANCE.md) preserves
+declared authors/origins and records unresolved license differences. The root
+MIT notice does not override the 49 files marked UNLICENSED or grant permission
+for files without a clear applicable notice. Verify the exact upstream version
+and license before redistributing individual skills. No blanket production or
+cross-platform certification is implied.
 
 ## Overview
 
@@ -45,6 +53,19 @@ class SkillsLibrary:
 ---
 
 ## Installation
+
+Requires Python 3.10+ (3.12+ recommended for Windows junction detection).
+Start with `python scripts/install.py --all --dry-run`. Installing with `--all`
+copies the base and selected platform folders, never merges existing skills and
+refuses all copies if any destination collides. Back up/reconcile older versions
+manually. Existing configuration and unrelated skills are preserved. Source and
+target symlinks/junctions are rejected where detectable. This does not defend
+against a malicious process running as the same user.
+
+The Bash entry point forwards to the same Python installer. With no platform
+flag it shows help and changes nothing. No auto-download or model API is used.
+For removal, inspect and remove only the individual folders this installer
+created; never delete the entire shared platform skills directory.
 
 ### Quick Install (All Platforms)
 

@@ -6,14 +6,20 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Validate Skills
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Count Skills
         id: count
@@ -41,7 +47,7 @@ jobs:
           echo "Install script is valid"
 
       - name: Markdown Lint
-        uses: DavidAnson/markdownlint-cli2-action@v16
+        uses: DavidAnson/markdownlint-cli2-action@b4c9feab76d8025d1e83c653fa3990936df0e6c8 # v16
         with:
           globs: |
             README.md
@@ -64,6 +70,7 @@ jobs:
   test-install:
     name: Test Installation
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
@@ -71,23 +78,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Run Install (Dry Run)
         run: |
           chmod +x install.sh
           ./install.sh --all --dry-run
 
-      - name: Run Actual Install
-        run: |
-          ./install.sh --all
-
-      - name: Verify Installation
-        run: |
-          # Check base
-          ls ~/.agents/skills/ | head -5
-
-          # Check Claude
-          ls ~/.claude/skills/ | wc -l
-
-          # Check VS Code
-          ls ~/.github/skills/ | wc -l
+      - name: Verify exclusive installation in temporary directories
+        run: python3 -m unittest discover -s tests -v
