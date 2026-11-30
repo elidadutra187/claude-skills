@@ -54,55 +54,9 @@ class SkillsLibrary:
 
 ## Installation
 
-Requires Python 3.10+ (3.12+ recommended for Windows junction detection).
-Start with `python scripts/install.py --all --dry-run`. Installing with `--all`
-copies the base and selected platform folders, never merges existing skills and
-refuses all copies if any destination collides. Back up/reconcile older versions
-manually. Existing configuration and unrelated skills are preserved. Source and
-target symlinks/junctions are rejected where detectable. This does not defend
-against a malicious process running as the same user.
+**Redistribution review pending.** The inventory is not a cleared distribution package. Do not clone or bulk-install the collection as a general recommendation until exact source versions and permissions have been verified. Prefer the original authorized upstream distribution for each skill. See [the installation and removal safety guide](docs/INSTALLATION.md) and [provenance](PROVENANCE.md).
 
-The Bash entry point forwards to the same Python installer. With no platform
-flag it shows help and changes nothing. No auto-download or model API is used.
-For removal, inspect and remove only the individual folders this installer
-created; never delete the entire shared platform skills directory.
-
-### Quick Install (All Platforms)
-
-```bash
-git clone https://github.com/elidadutra187/claude-skills.git
-cd claude-skills
-./install.sh --all
-```
-
-### Platform-Specific
-
-```bash
-# Claude Code only
-./install.sh --claude
-
-# VS Code (GitHub Copilot)
-./install.sh --vscode
-
-# Cursor
-./install.sh --cursor
-
-# Gemini CLI
-./install.sh --gemini
-```
-
-### Manual Installation
-
-Copy skills to your platform's directory:
-
-| Platform | Skills Directory |
-|----------|------------------|
-| Claude Code | `~/.claude/skills/` |
-| VS Code | `~/.github/skills/` |
-| Cursor | `~/.cursor/skills/` |
-| Gemini CLI | `~/.gemini/skills/` |
-
----
+The existing installer is retained for previously authorized local copies. It requires Python 3.10+ and never overwrites an existing skill folder. Its technical checks do not verify copyright permission. Use the dry-run mode only for a collection you are authorized to possess and use.
 
 ## Skills Catalog
 
@@ -273,7 +227,7 @@ rtk gain  # View savings statistics
 
 ### Caveman
 
-Ultra-compressed communication mode (~75% token reduction).
+A compressed communication mode; savings vary by task and have not been independently benchmarked here.
 
 ```bash
 # Enable in session
@@ -298,8 +252,6 @@ claude-skills/
 │   ├── ... (67 skill directories)
 │   └── writing-skills/
 │       └── SKILL.md
-├── tools/
-│   └── install-ai-tools.sh
 ├── docs/
 │   ├── INSTALLATION.md
 │   └── CONTRIBUTING.md
@@ -313,6 +265,9 @@ claude-skills/
 ---
 
 ## Platform Compatibility
+
+The table reflects intended support, not a verified integration matrix. Check each upstream project's documented platform support and license.
+
 
 | Platform | Skills | Hooks | RTK | Caveman |
 |----------|--------|-------|-----|---------|
@@ -351,21 +306,11 @@ Usage examples.
 
 ## Uninstall
 
-```bash
-# Remove all installations
-./rm-backup.sh --uninstall
-
-# Or manually
-rm -rf ~/.claude/skills
-rm -rf ~/.github/skills
-rm -rf ~/.cursor/skills
-```
-
----
+Inspect the specific folders created by the installer, back up local modifications, and remove only those individual folders. Never delete the entire shared platform skills directory: unrelated agents and skills may be stored there. See [safe removal](docs/INSTALLATION.md#removal).
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
+The [root MIT notice](LICENSE) covers original collection-maintenance materials only; it does not supersede third-party notices or establish permission for unresolved items. See [PROVENANCE.md](PROVENANCE.md).
 
 ---
 

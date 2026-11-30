@@ -1,134 +1,19 @@
-# Installation Guide
+# Installation and removal safety
 
-## Prerequisites
+## Distribution status
 
-- Git
-- Bash (Git Bash on Windows)
-- One of the supported platforms:
-  - Claude Code
-  - VS Code with GitHub Copilot
-  - Cursor
-  - Gemini CLI
+This collection has unresolved per-file provenance and license questions. It is not a cleared distribution package. Prefer the original authorized source for each skill, with an immutable version and applicable license. Do not recommend bulk copying or redistribution of this repository until the review is complete. See [PROVENANCE.md](../PROVENANCE.md).
 
-## Quick Install
+## Existing authorized local copies
 
-### Clone and Install
+Python 3.10+ is required; Python 3.12+ is recommended on Windows for junction detection. The existing installer is retained for authorized local copies. It preflights destination paths and refuses existing folders; it does not establish redistribution rights. A dry run does not create files.
 
-```bash
-git clone https://github.com/elidadutra187/claude-skills.git
-cd claude-skills
-./install.sh --all
-```
+Use an isolated temporary home when testing an authorized local copy: `python scripts/install.py --home PATH_TO_EXISTING_TEST_HOME --claude --dry-run`. Inspect the plan and source permissions before taking any further action. There is no automatic update or merge operation. The Bash entry point forwards to Python.
 
-### Platform-Specific Installation
+## Removal
 
-```bash
-# Claude Code only
-./install.sh --claude
+Identify precisely which folders the installer created, check for local modifications, and back up as needed. Remove only the individual folders you own and intend to remove. Do not delete an entire shared skills directory or other platform configuration. The installer has no automatic uninstall or overwrite feature.
 
-# VS Code (GitHub Copilot)
-./install.sh --vscode
+## Future release requirements
 
-# Cursor
-./install.sh --cursor
-
-# Gemini CLI
-./install.sh --gemini
-
-# Multiple platforms
-./install.sh --claude --vscode
-```
-
-### Dry Run (Preview)
-
-```bash
-./install.sh --all --dry-run
-```
-
-## Installation Directories
-
-| Platform | Directory |
-|----------|-----------|
-| Base (all) | `~/.agents/skills/` |
-| Claude Code | `~/.claude/skills/` |
-| VS Code | `~/.github/skills/` |
-| Cursor | `~/.cursor/skills/` |
-| Gemini CLI | `~/.gemini/skills/` |
-
-## Manual Installation
-
-If you prefer manual installation:
-
-1. Copy the `skills/` folder to your platform's directory
-2. Restart your AI assistant
-
-Example for Claude Code:
-
-```bash
-mkdir -p ~/.claude/skills
-cp -r skills/* ~/.claude/skills/
-```
-
-## Verification
-
-After installation, verify skills are available:
-
-```bash
-# Check Claude Code
-ls ~/.claude/skills/
-
-# Check VS Code
-ls ~/.github/skills/
-
-# Check skill count
-ls ~/.claude/skills/ | wc -l
-# Should show: 67
-```
-
-## Uninstallation
-
-```bash
-# Remove all installations
-rm -rf ~/.agents/skills
-rm -rf ~/.claude/skills
-rm -rf ~/.github/skills
-rm -rf ~/.cursor/skills
-rm -rf ~/.gemini/skills
-```
-
-## Troubleshooting
-
-### Permission Denied
-
-```bash
-chmod +x install.sh
-./install.sh --all
-```
-
-### Skills Not Showing
-
-1. Restart your AI assistant
-2. Verify the skills directory exists
-3. Check file permissions
-
-### Windows Users
-
-Use Git Bash to run the installer:
-
-```bash
-# In Git Bash
-cd /c/path/to/claude-skills
-./install.sh --all
-```
-
-## Updating
-
-To update to the latest skills:
-
-```bash
-cd claude-skills
-git pull
-./install.sh --all
-```
-
-This will overwrite existing skills with the latest versions.
+For each item, record original author, immutable upstream URL/commit, applicable license and notices, locally modified files and redistribution evidence. Only cleared items may enter a new distributable package. Keep separate permission and compatibility checks; a passing technical test is not legal clearance.

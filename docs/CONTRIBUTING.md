@@ -2,6 +2,10 @@
 
 Thank you for your interest in contributing to the Claude Skills Collection!
 
+## Licensing and provenance gate
+
+Do not import a third-party skill until its exact source version, applicable license, copyright notice and redistribution permission have been verified. Record the evidence and local modifications in [PROVENANCE.md](../PROVENANCE.md). Missing or conflicting notices block inclusion in a new release. Submit links to upstream sources instead of copied material where rights are unresolved.
+
 ## How to Contribute
 
 ### Adding a New Skill

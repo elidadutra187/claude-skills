@@ -106,3 +106,7 @@ package until verified; do not silently relabel it MIT.
 
 This inventory is an engineering record, not legal clearance or a complete
 upstream historical copyright audit. Existing historical copies remain in Git.
+
+## Containment pending clearance
+
+Public installation instructions no longer recommend cloning or bulk copying this collection. The existing installer remains for authorized local copies; it does not establish permission. The repository and its history still contain the inventoried material. Repository visibility and any historical removal require a separate administrative action; this documentation change is not a resolution of copyright status.
